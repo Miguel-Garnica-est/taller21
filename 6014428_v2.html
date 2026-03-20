@@ -64,6 +64,29 @@
         function drawLine(x1, y1, x2, y2, size, method) {
             // completar implementando las operaciones comunes entre DDA y Bresenham
             // y luego completando las instrucciones con el llamado a las funciones drawDDA o drawBresenham, según corresponda
+            let deltax =(x2-x1)
+            let deltay =(y2-y1)
+            if (method=="DDA"){
+                let m=(deltay-deltax)
+                let k
+                let ecuacion
+                if(m<=1){
+                    ecuacion=true
+
+                }
+                else{
+                    ecuacion=false
+                }
+                if (deltax>=deltay){
+                    k=deltax
+                }
+                else{
+                    k=deltay
+                }
+                for(let i=0;i<=k;i++){
+                    ctx.
+                }
+            }
         }
         const boton = document.getElementById("start")
         const resultado = document.getElementById("resultado")
@@ -130,9 +153,12 @@
             drawPoint(ctx, p1[0], p1[1])
             drawPoint(ctx, p2[0], p2[1])
             drawPoint(ctx, p3[0], p3[1])
-            
+            drawLine(x1, y1, x2, y2, grosor, tipo)
+            drawLine(x1, y1, x3, y3, grosor, tipo)
+            drawLine(x3, y3, x2, y2, grosor, tipo)
 
         }
+        
 
     </script>
 
