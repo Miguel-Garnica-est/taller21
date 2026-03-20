@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .general {
+            display: flex;
+            align-items: flex-start;
+
+        }
+
+        .general2 {
+            flex: none;
+        }
+
+        canvas {
+            flex: none;
+
+        }
+
+        input
+    </style>
+
+</head>
+
+<body>
+    <div class="general">
+        <div class="general2">
+            <h1>x1&emsp;&emsp;&emsp;&emsp;&ensp;y1&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</h1>
+            <input type="number" name="x1" placeholder="1-49">
+            <input type="number" name="y1" placeholder="1-49">
+            <h1>x2&emsp;&emsp;&emsp;&emsp;&ensp;y2</h1>
+            <input type="number" name="x2" placeholder="1-49">
+            <input type="number" name="y2" placeholder="1-49">
+            <h1>x3&emsp;&emsp;&emsp;&emsp;&ensp;y3</h1>
+            <input type="number" name="x3" placeholder="1-49">
+            <input type="number" name="y3" placeholder="1-49">
+            <h1>grosor&emsp;&emsp;&ensp;tipo de linea</h1>
+            <input type="number" name="grosor" placeholder="1-10">
+            <select id="tipo" id="tipo">
+                <option value="dda">DDA</option>
+                <option value="bress">BRESSENHAM</option>
+            </select>
+            <h1 id="resultado">Presione probar para iniciar&ensp;</h1>
+            <button id="start">Probar</button>
+        </div>
+        <canvas id="canvas" width="500" height="500" style="border:1px solid black;"></canvas>
+
+    </div>
+    <script>
+        const canvas = document.getElementById("canvas")
+        const ctx = canvas.getContext('2d')
+        function drawPoint(ctx, x, y) {
+            let size = 500
+            // ctx representa el canvas, x e y son las coordenadas del punto y size su tañamo
+            ctx.fillRect(x,y, 5, 5);
+        }
+        function canvasToCartesiana(x,y) { 
+            return [x*10,500-(y*10)];
+        }
+        function drawLine(x1, y1, x2, y2, size, method) {
+            // completar implementando las operaciones comunes entre DDA y Bresenham
+            // y luego completando las instrucciones con el llamado a las funciones drawDDA o drawBresenham, según corresponda
+        }
+        const boton = document.getElementById("start")
+        const resultado = document.getElementById("resultado")
+        boton.addEventListener("click", () => {
+            let x1 = document.getElementsByName("x1")[0].value
+            let y1 = document.getElementsByName("y1")[0].value
+            let x2 = document.getElementsByName("x2")[0].value
+            let y2 = document.getElementsByName("y2")[0].value
+            let x3 = document.getElementsByName("x3")[0].value
+            let y3 = document.getElementsByName("y3")[0].value
+            let grosor = document.getElementsByName("grosor")[0].value
+            let tipo = document.getElementById("tipo").value
+            ctx.clearRect(0, 0, 500, 500);
+            x1 = parseFloat(x1)
+            y1 = parseFloat(y1)
+            x2 = parseFloat(x2)
+            y2 = parseFloat(y2)
+            x3 = parseFloat(x3)
+            y3 = parseFloat(y3)
+            grosor = parseFloat(grosor)
+            console.log("boton")
+            if (validacion(x1, y1, x2, y2, x3, y3,grosor)) {
+                console.log(tipo)
+                dibujar(x1, y1, x2, y2, x3, y3,grosor,tipo,ctx)
+
+
+            }
+            else {
+                console.log("no")
+
+            }
+
+        });
+        let validacion = function (x1, y1, x2, y2, x3, y3,grosor) {          
+            if (isNaN(((y2 - y1) / (x2 - x1))) || isNaN(((y3 - y2) / (x3 - x2))) || isNaN(((y3 - y1) / (x3 - x1)))) {
+                console.log("Valores invalidos")
+                resultado.innerHTML = "❌ Los puntos no generan <br>un triangulo"
+                return false
+            }
+            if (((y2 - y1) / (x2 - x1)) == ((y3 - y2) / (x3 - x2)) || ((y2 - y1) / (x2 - x1)) == ((y3 - y1) / (x3 - x1)) || ((y3 - y2) / (x3 - x2)) == ((y3 - y1) / (x3 - x1))) {
+                console.log("Los puntos no generan un triangulo")
+                resultado.innerHTML = "❌ Los puntos no generan <br>un triangulo"
+                return false
+
+            }
+            if(x1>49||x1<1||y1>49||y1<1||x2>49||x2<1||y2>49||y2<1||x3>49||x3<1||y3>49||y3<1||grosor<1||grosor>10){
+                console.log("Valores invalidos")
+                resultado.innerHTML = "❌ Valores invalidos <br>muy altos o bajos "
+                return false
+
+            }
+
+            else {
+                console.log("Los puntos forman un triangulo")
+                resultado.innerHTML = "✔️ Los puntos forman un <br>triangulo"
+                return true
+            }
+
+        }
+        let dibujar = function (x1, y1, x2, y2, x3, y3,grosor,tipo,ctx) {
+            p1=canvasToCartesiana(x1,y1)
+            p2=canvasToCartesiana(x2,y2)
+            p3=canvasToCartesiana(x3,y3)
+            drawPoint(ctx, p1[0], p1[1])
+            drawPoint(ctx, p2[0], p2[1])
+            drawPoint(ctx, p3[0], p3[1])
+            
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
